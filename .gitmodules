@@ -1,0 +1,6 @@
+[submodule "front"]
+	path = front
+	url = https://github.com/12ed3e34dw/test_repository.git
+[submodule "back"]
+	path = back
+	url = https://github.com/MoskaPoska/Backendd.git

@@ -1,0 +1,70 @@
+#version: '3.8'
+#
+#services:
+#  db:
+#    image: mariadb:latest
+#
+#    container_name: nestjs_mariadb_db
+#    restart: always
+#    environment:
+#      MYSQL_ROOT_PASSWORD: mysecretrootpassword
+#      MYSQL_DATABASE: curses
+#      MYSQL_USER: QweAsdZxc23
+#      MYSQL_PASSWORD: YES
+#    ports:
+#      - "3306:3306"
+#    volumes:
+#      - db_data:/var/lib/mysql
+#volumes:
+#  db_data:
+
+
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:latest
+    container_name: project
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: "mysecretrootpassword"
+      MARIADB_DATABASE: "curses"
+      MARIADB_USER: "QweAsdZxc23"
+      MARIADB_PASSWORD: "YES"
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  back:
+    build: ./back
+    container_name: project_backend
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: "QweAsdZxc23"
+      DB_PASSWORD: "YES"
+      DB_NAME: "curses"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./back:/app
+    command: npm run start:dev
+
+  front:
+    build: ./front
+    container_name: project_frontend
+    restart: always
+    depends_on:
+      - back
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./front:/app
+    command: npm run dev
+
+volumes:
+  db_data:
